@@ -1,0 +1,27 @@
+"$schema" = "node_modules/wrangler/config-schema.json"
+name = "agentic-intake-mcp"
+main = "src/index.ts"
+compatibility_date = "2026-12-28"
+upload_source_maps = true
+
+[observability]
+enabled = true
+
+  [observability.logs]
+  enabled = true
+
+  [observability.traces]
+  enabled = true
+  head_sampling_rate = 0.05
+
+  [observability.issues]
+  enabled = true
+
+# Non-secret runtime defaults. Override per environment as needed.
+# Secrets (API_KEY, SUPABASE_SERVICE_ROLE_KEY, STRIPE_SECRET_KEY,
+# STRIPE_WEBHOOK_SECRET) must be set with `wrangler secret put`.
+[vars]
+ENVIRONMENT = "development"
+STRIPE_WEBHOOK_TOLERANCE_SECONDS = "300"
+CHECKOUT_SUCCESS_URL = "https://example.com/checkout/success"
+CHECKOUT_CANCEL_URL = "https://example.com/checkout/cancel"
